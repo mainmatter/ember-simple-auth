@@ -1,18 +1,18 @@
 {
   "solution": {
     "ember-simple-auth": {
-      "impact": "patch",
-      "oldVersion": "8.4.0",
-      "newVersion": "8.4.1",
+      "impact": "minor",
+      "oldVersion": "8.4.1",
+      "newVersion": "8.5.0",
       "tagName": "latest",
       "constraints": [
         {
-          "impact": "patch",
-          "reason": "Appears in changelog section :bug: Bug Fix"
+          "impact": "minor",
+          "reason": "Appears in changelog section :rocket: Enhancement"
         }
       ],
       "pkgJSONPath": "./packages/ember-simple-auth/package.json"
     }
   },
-  "description": "## Release (2026-09-11)\n\n* ember-simple-auth 8.4.1 (patch)\n\n#### :bug: Bug Fix\n* `ember-simple-auth`\n  * [#3128](https://github.com/mainmatter/ember-simple-auth/pull/3128) fix: add createConfiguration method to the session service ([@BobrImperator](https://github.com/BobrImperator))\n\n#### Committers: 1\n- Bartlomiej Dudzik ([@BobrImperator](https://github.com/BobrImperator))\n"
+  "description": "## Release (2026-12-13)\n\n* ember-simple-auth 8.5.0 (minor)\n\n#### :rocket: Enhancement\n* `ember-simple-auth`\n  * [#3137](https://github.com/mainmatter/ember-simple-auth/pull/3137) internals: Stop using Evented and @ember/utils ([@aklkv](https://github.com/aklkv))\n\n#### Committers: 1\n- Alexey Kulakov ([@aklkv](https://github.com/aklkv))\n"
 }

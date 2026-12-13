@@ -1,5 +1,16 @@
 # Changelog
 
+## Release (2026-12-13)
+
+* ember-simple-auth 8.5.0 (minor)
+
+#### :rocket: Enhancement
+* `ember-simple-auth`
+  * [#3137](https://github.com/mainmatter/ember-simple-auth/pull/3137) internals: Stop using Evented and @ember/utils ([@aklkv](https://github.com/aklkv))
+
+#### Committers: 1
+- Alexey Kulakov ([@aklkv](https://github.com/aklkv))
+
 ## Release (2026-09-11)
 
 * ember-simple-auth 8.4.1 (patch)
