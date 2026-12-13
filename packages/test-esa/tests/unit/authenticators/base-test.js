@@ -43,4 +43,36 @@ module('BaseAuthenticator', function (hooks) {
       }
     });
   });
+
+  module('events', function () {
+    test('passes the payload to the listeners as `detail`, newest listener first', function (assert) {
+      authenticator.on('sessionDataUpdated', ({ detail }) => assert.step(`first ${detail.token}`));
+      authenticator.on('sessionDataUpdated', ({ detail }) => assert.step(`second ${detail.token}`));
+      authenticator.on('sessionDataInvalidated', () => assert.step('invalidated'));
+
+      authenticator.trigger('sessionDataUpdated', { token: 'secret' });
+
+      assert.verifySteps(['second secret', 'first secret']);
+    });
+
+    test('calls a listener once, no matter how often it was added', function (assert) {
+      const listener = () => assert.step('updated');
+      authenticator.on('sessionDataUpdated', listener);
+      authenticator.on('sessionDataUpdated', listener);
+
+      authenticator.trigger('sessionDataUpdated', {});
+
+      assert.verifySteps(['updated']);
+    });
+
+    test('stops calling a listener that was removed', function (assert) {
+      const listener = () => assert.step('updated');
+      authenticator.on('sessionDataUpdated', listener);
+      authenticator.off('sessionDataUpdated', listener);
+
+      authenticator.trigger('sessionDataUpdated', {});
+
+      assert.verifySteps([]);
+    });
+  });
 });

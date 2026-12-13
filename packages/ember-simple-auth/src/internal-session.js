@@ -1,4 +1,3 @@
-import { isEmpty, isNone } from '@ember/utils';
 import EmberObject, { action, get, set } from '@ember/object';
 import { debug, assert } from '@ember/debug';
 import { getOwner, setOwner } from '@ember/application';
@@ -36,7 +35,7 @@ const assertAuthenticators = authenticators => {
     const id = authenticator?.constructor?.id;
     assert(
       'Ember Simple Auth: each authenticator returned from createAuthenticators must have a unique, non-empty static string id.',
-      typeof id === 'string' && !isEmpty(id) && !seen.has(id)
+      typeof id === 'string' && id !== '' && !seen.has(id)
     );
     seen.add(id);
   });
@@ -286,7 +285,7 @@ export default class InternalSession extends EmberObject {
 
   _updateStore() {
     let data = this.content;
-    if (!isEmpty(this.authenticator)) {
+    if (this.authenticator) {
       set(
         data,
         'authenticated',
@@ -381,7 +380,7 @@ export default class InternalSession extends EmberObject {
     let authenticator = owner.lookup(authenticatorName);
     assert(
       `No authenticator for factory "${authenticatorName}" could be found!`,
-      !isNone(authenticator)
+      authenticator != null
     );
     setOwner(authenticator, owner);
     return authenticator;
