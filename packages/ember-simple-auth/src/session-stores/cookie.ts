@@ -2,8 +2,6 @@ import { computed, notifyPropertyChange } from '@ember/object';
 import { tracked } from '@glimmer/tracking';
 import { service } from '@ember/service';
 import { later, cancel, scheduleOnce, next, type Timer } from '@ember/runloop';
-import { typeOf, isEmpty, isNone } from '@ember/utils';
-import { A } from '@ember/array';
 import { warn } from '@ember/debug';
 import BaseStore, { SESSION_STORE_SETUP, setupStore } from './base';
 import objectsAreEqual from '../utils/objects-are-equal';
@@ -159,7 +157,7 @@ export default class CookieStore extends BaseStore {
   set cookieExpirationTime(value: number | null) {
     // When nulling expiry time on purpose, we need to clear the cached value.
     // Otherwise, `_calculateExpirationTime` will reuse it.
-    if (isNone(value)) {
+    if (value === null || value === undefined) {
       this.get('_cookies').clear(`${this.get('cookieName')}-expiration_time`);
     } else if (value < 90) {
       warn(
@@ -316,13 +314,13 @@ export default class CookieStore extends BaseStore {
     } as WriteOptions;
 
     if (this._oldCookieName) {
-      A([this._oldCookieName, `${this._oldCookieName}-expiration_time`]).forEach(oldCookie => {
+      [this._oldCookieName, `${this._oldCookieName}-expiration_time`].forEach(oldCookie => {
         this.get('_cookies').clear(oldCookie);
       });
       this._oldCookieName = null;
     }
     this.get('_cookies').write(this.get('cookieName'), value, cookieOptions);
-    if (!isEmpty(expiration)) {
+    if (expiration !== null && expiration !== undefined) {
       let expirationCookieName = `${this.get('cookieName')}-expiration_time`;
       let cachedExpirationTime = this.get('_cookies').read(expirationCookieName);
       this.get('_cookies').write(
@@ -348,8 +346,8 @@ export default class CookieStore extends BaseStore {
 
   _renew() {
     return this.restore().then(data => {
-      if (!isEmpty(data) && !(data.constructor === Object && Object.keys(data).length === 0)) {
-        data = typeOf(data) === 'string' ? data : JSON.stringify(data || {});
+      if (data && Object.keys(data).length > 0) {
+        data = typeof data === 'string' ? data : JSON.stringify(data);
         let expiration = this._calculateExpirationTime();
         this._write(data, expiration);
       }

@@ -1,5 +1,4 @@
 import EmberObject from '@ember/object';
-import { isNone } from '@ember/utils';
 
 export default EmberObject.extend({
   init() {
@@ -11,7 +10,7 @@ export default EmberObject.extend({
   read(name) {
     const value = name ? this._content[name] : this._content;
 
-    if (isNone(value)) {
+    if (value === null || value === undefined) {
       return value;
     } else {
       return decodeURIComponent(value);
@@ -19,7 +18,7 @@ export default EmberObject.extend({
   },
 
   write(name, value) {
-    if (isNone(value)) {
+    if (value === null || value === undefined) {
       delete this._content[name];
     } else {
       this._content[name] = encodeURIComponent(value);

@@ -1,5 +1,4 @@
 import { assert, deprecate } from '@ember/debug';
-import { isPresent, isEmpty } from '@ember/utils';
 import BaseAuthenticator from './base';
 
 deprecate('Ember Simple Auth: The Torii authenticator is deprecated.', false, {
@@ -66,7 +65,7 @@ export default class ToriiAuthenticator extends BaseAuthenticator {
     this._assertToriiIsPresent();
 
     data = data || {};
-    if (!isEmpty(data.provider)) {
+    if (data.provider) {
       const { provider } = data;
 
       return this.get('torii')
@@ -139,7 +138,7 @@ export default class ToriiAuthenticator extends BaseAuthenticator {
     const torii = this.get('torii');
     assert(
       'You are trying to use the torii authenticator but torii is not available. Inject torii into the authenticator with "torii: Ember.inject.service()".',
-      isPresent(torii)
+      torii
     );
   }
 }

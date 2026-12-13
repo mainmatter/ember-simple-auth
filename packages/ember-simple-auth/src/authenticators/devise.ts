@@ -1,4 +1,3 @@
-import { isEmpty } from '@ember/utils';
 import { run } from '@ember/runloop';
 import BaseAuthenticator from './base';
 import { waitFor } from '@ember/test-waiters';
@@ -188,6 +187,8 @@ export default class DeviseAuthenticator extends BaseAuthenticator {
     const resourceName = this.get('resourceName');
     const _data = data[resourceName] ? data[resourceName] : data;
 
-    return !isEmpty(_data[tokenAttributeName]) && !isEmpty(_data[identificationAttributeName]);
+    return [tokenAttributeName, identificationAttributeName].every(
+      name => _data[name] !== null && _data[name] !== undefined && _data[name] !== ''
+    );
   }
 }
