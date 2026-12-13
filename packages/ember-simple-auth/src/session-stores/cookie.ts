@@ -157,7 +157,7 @@ export default class CookieStore extends BaseStore {
   set cookieExpirationTime(value: number | null) {
     // When nulling expiry time on purpose, we need to clear the cached value.
     // Otherwise, `_calculateExpirationTime` will reuse it.
-    if (value == null) {
+    if (value === null || value === undefined) {
       this.get('_cookies').clear(`${this.get('cookieName')}-expiration_time`);
     } else if (value < 90) {
       warn(
@@ -320,7 +320,7 @@ export default class CookieStore extends BaseStore {
       this._oldCookieName = null;
     }
     this.get('_cookies').write(this.get('cookieName'), value, cookieOptions);
-    if (expiration != null) {
+    if (expiration !== null && expiration !== undefined) {
       let expirationCookieName = `${this.get('cookieName')}-expiration_time`;
       let cachedExpirationTime = this.get('_cookies').read(expirationCookieName);
       this.get('_cookies').write(

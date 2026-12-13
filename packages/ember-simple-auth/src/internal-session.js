@@ -380,7 +380,7 @@ export default class InternalSession extends EmberObject {
     let authenticator = owner.lookup(authenticatorName);
     assert(
       `No authenticator for factory "${authenticatorName}" could be found!`,
-      authenticator != null
+      authenticator !== null && authenticator !== undefined
     );
     setOwner(authenticator, owner);
     return authenticator;

@@ -10,7 +10,7 @@ export default EmberObject.extend({
   read(name) {
     const value = name ? this._content[name] : this._content;
 
-    if (value == null) {
+    if (value === null || value === undefined) {
       return value;
     } else {
       return decodeURIComponent(value);
@@ -18,7 +18,7 @@ export default EmberObject.extend({
   },
 
   write(name, value) {
-    if (value == null) {
+    if (value === null || value === undefined) {
       delete this._content[name];
     } else {
       this._content[name] = encodeURIComponent(value);

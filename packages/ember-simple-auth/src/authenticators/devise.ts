@@ -188,7 +188,7 @@ export default class DeviseAuthenticator extends BaseAuthenticator {
     const _data = data[resourceName] ? data[resourceName] : data;
 
     return [tokenAttributeName, identificationAttributeName].every(
-      name => _data[name] != null && _data[name] !== ''
+      name => _data[name] !== null && _data[name] !== undefined && _data[name] !== ''
     );
   }
 }
